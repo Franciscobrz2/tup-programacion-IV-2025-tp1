@@ -1,0 +1,16 @@
+{
+  "name": "ejercicio1",
+  "version": "1.0.0",
+  "main": "ejercicio1.js",
+  "type": "module",
+  "scripts": {
+    "dev": " node --watch ejercicio1.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,53 @@
+@url = http://localhost:3000
+### Listado de calculos
+GET {{url}}/api/calculos
+
+### calculo por id
+GET {{url}}/api/calculos/2
+
+### Validacion al crear calculo 
+POST {{url}}/api/calculos
+Content-Type: application/json
+
+{
+   "base": 5,
+   "altura": "site"
+}
+### Validacion al crear calculo
+POST {{url}}/api/calculos
+Content-Type: application/json
+
+{
+   "base": 3,
+   "altura": -5
+}
+
+### Validacion del campo o propiedad incorrecto
+POST {{url}}/api/calculos
+Content-Type: application/json
+
+{
+   "based": 3,
+   "altura": 88
+}
+### Crear calculo
+POST {{url}}/api/calculos
+Content-Type: application/json
+
+{
+   "base": 5,
+   "altura": 9
+}
+### Crear 2do calculo
+POST {{url}}/api/calculos
+Content-Type: application/json
+
+{
+   "base": 6.5,
+   "altura": 6.5
+}
+
+
+### Quitar calculo
+DELETE {{url}}/api/calculos/1
+
