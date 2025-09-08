@@ -1,0 +1,83 @@
+@url = http://localhost:3000
+### Listado de alumnos
+GET {{url}}/api/alumnos
+
+### Alumno por id
+GET {{url}}/api/alumnos/2
+
+### Crear alumno(promocionado)
+POST {{url}}/api/alumnos
+Content-Type: application/json
+
+{
+   "alumno": "Nico",
+   "notas" : ["10",8,"9"]
+}
+### Crear 2do alumno(aprobado)
+POST {{url}}/api/alumnos
+Content-Type: application/json
+
+{
+   "alumno": "Julieta",
+   "notas" : ["6","7","9"]
+}
+### Crear 3er alumno(reprobado)
+POST {{url}}/api/alumnos
+Content-Type: application/json
+
+{
+   "alumno": "Mateo",
+   "notas" : [3,5,"9"]
+}
+### Validacion al crear alumno(excede la escala)
+POST {{url}}/api/alumnos
+Content-Type: application/json
+
+{
+   "alumno": "Juan",
+   "notas" : ["3","5","11"]
+}
+### Validacion al crear alumno(cadena)
+POST {{url}}/api/alumnos
+Content-Type: application/json
+
+{
+   "alumno": "Juan",
+   "notas" : ["tres","5","9"]
+}
+### Validacion de campos
+POST {{url}}/api/alumnos
+Content-Type: application/json
+
+{
+   "alumnos": "Juan",
+   "notas" : ["3","5","9"]
+}
+### Modificar alumno validacion(No creado)
+PUT {{url}}/api/alumnos/22
+Content-Type: application/json
+
+{
+   "alumno": "Julieta",
+   "notas" : ["10","7","9"]
+}
+### Modificar alumno validacion(mismo alumno)
+PUT {{url}}/api/alumnos/2
+Content-Type: application/json
+
+{
+   "alumno": " Julieta  ",
+   "notas" : ["10","7","9"]
+}
+
+### Modificar alumno 
+PUT {{url}}/api/alumnos/2
+Content-Type: application/json
+
+{
+   "alumno": "Paula",
+   "notas" : ["10","7","9"]
+}
+### Quitar alumno
+DELETE {{url}}/api/alumnos/2
+
