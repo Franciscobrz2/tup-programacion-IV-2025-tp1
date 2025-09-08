@@ -1,0 +1,125 @@
+@url = http://localhost:3000
+### Listado de tareas
+GET {{url}}/api/tareas
+### Manejo de 404 
+GET {{url}}/api
+
+### Crear tarea completada
+POST {{url}}/api/tareas
+Content-Type: application/json
+
+{
+   "tarea": "Leñar",
+   "completada": true
+}
+### Crear tarea completada
+POST {{url}}/api/tareas
+Content-Type: application/json
+
+{
+   "tarea": "Sembrar",
+   "completada": "terminada"
+}
+
+### Crear tarea no completada
+POST {{url}}/api/tareas
+Content-Type: application/json
+
+{
+   "tarea": "cosechar",
+   "completada": "No completada"
+}
+
+### Crear tarea no completada validacion cadena
+POST {{url}}/api/tareas
+Content-Type: application/json
+
+{
+   "tarea": "picar",
+   "completada": "nop"
+}
+### Crear tarea no completada validacion binario
+POST {{url}}/api/tareas
+Content-Type: application/json
+
+{
+   "tarea": "piacaar",
+   "completada": 0
+}
+### Crear tarea no completada validacion campo
+POST {{url}}/api/tareas
+Content-Type: application/json
+
+{
+   "tareas": "picar",
+   "completadas": "no"
+}
+
+
+### Listado de tareas completas(true)
+GET {{url}}/api/tareas?completada=true
+### Listado de tareas completas(true)
+GET {{url}}/api/tareas?completada=1
+### Listado de tareas completas(true)
+GET {{url}}/api/tareas?completada=si
+
+### Listado de tareas completas(false)
+GET {{url}}/api/tareas?completada=0
+
+### Listado de tareas completas(false)
+GET {{url}}/api/tareas?completada=no
+
+### Listado de tareas completas(false)
+GET {{url}}/api/tareas?completada=null
+
+### Listado de tareas Validacion
+GET {{url}}/api/tareas?completada=01
+### Listado de tareas Validacion
+GET {{url}}/api/tareas?completada=sip
+### Tarea por id
+GET {{url}}/api/tareas/2
+
+### Modificar tarea(validacion)
+PUT {{url}}/api/tareas/2.2
+Content-Type: application/json
+
+{
+   "tarea": "Picar",
+   "completada": "si"
+}
+### Modificar tarea(validacion)
+PUT {{url}}/api/tareas/2
+Content-Type: application/json
+
+{
+   "tarea": "Picar",
+   "completada": "si"
+}
+### Modificar tarea(validacion)
+PUT {{url}}/api/tareas/4
+Content-Type: application/json
+
+{
+   "tarea": "Cortar",
+   "completada": "si"
+}
+### Modificar tarea(validacion)
+PUT {{url}}/api/tareas/1
+Content-Type: application/json
+
+{
+   "tarea": "Cortar",
+   "completada": "ono"
+}
+
+### Modificar tarea 
+PUT {{url}}/api/tareas/2
+Content-Type: application/json
+
+{
+   "tarea": "Picsar",
+   "completada": 2
+}
+### Quitar tarea
+DELETE {{url}}/api/tareas/2
+
